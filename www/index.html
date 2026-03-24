@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ContacTel</title>
+    <link rel="stylesheet" href="lib/jquery.mobile-1.4.5.min.css">
+    <link rel="stylesheet" href="css/index.css">
+    
+    <script src="lib/jquery.min.js"></script>
+    <script src="lib/jquery.mobile-1.4.5.min.js"></script>
+
+    <script src="js/model/ContactModel.js"></script>
+    <script src="js/view/ContactView.js"></script>
+    <script src="js/controller/ContactController.js"></script>
+    <script src="cordova.js"></script> <script src="js/index.js"></script>
+</head>
+<body>
+
+    <div data-role="page" id="homePage">
+        <div data-role="header">
+            <h1>ContacTel</h1>
+        </div>
+
+        <div role="main" class="ui-content">
+            <a href="#" data-role="button" data-icon="plus" data-iconpos="right" onclick="ContactController.prepareNewContact()">Ajouter un contact</a>
+            
+            <ul data-role="listview" data-inset="true" data-filter="true" id="contactList">
+                <li><a href="#profilePage" onclick="ContactController.selectContact('1')"><img src="img/Contact3.png"><h2>Djim Diouf</h2><p>708684522</p></a></li>
+                <li><a href="#profilePage" onclick="ContactController.selectContact('2')"><img src="img/CONTACT2.png"><h2>Modou Ndiaye</h2><p>768684522</p></a></li>
+                <li><a href="#profilePage" onclick="ContactController.selectContact('3')"><img src="img/contact1.jpg"><h2>Adji Fatou DIOP</h2><p>778684522</p></a></li>
+                <li><a href="#profilePage" onclick="ContactController.selectContact('4')"><img src="img/contact-icon.avif"><h2>Ndeye Fatou</h2><p>775721658</p></a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="profilePage" data-role="page">
+        <div data-role="header">
+            <a href="#homePage" data-icon="home" data-iconpos="notext">Retour</a>
+            <h1 id="pHeader">Profil</h1> 
+            <div data-role="navbar">
+                <ul>
+                    <li><a href="#" data-icon="edit" onclick="ContactController.prepareEditContact()">Modifier</a></li>
+                    <li><a href="#" data-icon="delete" onclick="ContactController.handleDelete()">Supprimer</a></li>
+                </ul>
+            </div>
+        </div>
+        </div>
+
+    <div id="addPage" data-role="page">
+        <div role="main" class="ui-content">
+            <input type="hidden" id="contactId"> 
+            <label for="fName">Nom complet :</label><input type="text" id="fName">
+            <label for="fPhone">Téléphone :</label><input type="tel" id="fPhone">
+            <label for="fEmail">Email :</label><input type="email" id="fEmail">
+            
+            <button class="ui-btn ui-corner-all ui-btn-b" onclick="ContactController.save()">Enregistrer</button>
+        </div>
+    </div>
+
+</body>
+</html>
